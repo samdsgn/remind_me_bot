@@ -76,8 +76,32 @@ def start_scheduler(bot) -> None:
         id="reminder_check",
         replace_existing=True,
     )
+    scheduler.add_job(
+        cleanup_old,
+        trigger="cron",
+        hour=3,
+        minute=0,
+        id="cleanup_old",
+        replace_existing=True,
+    )
     scheduler.start()
     logger.info("Планировщик запущен")
+
+
+async def cleanup_old() -> None:
+    """Удаляет выполненные напоминания старше 30 дней."""
+    from datetime import timedelta
+    cutoff = datetime.now(ZoneInfo(TIMEZONE)).replace(tzinfo=None) - timedelta(days=30)
+    async with async_session() as session:
+        from sqlalchemy import delete
+        await session.execute(
+            delete(Reminder).where(
+                Reminder.status == ReminderStatus.done.value,
+                Reminder.fired_at < cutoff,
+            )
+        )
+        await session.commit()
+    logger.info("Cleaned up old done reminders")
 
 
 def stop_scheduler() -> None:

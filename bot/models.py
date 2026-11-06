@@ -34,7 +34,7 @@ class Reminder(Base):
     status: Mapped[str] = mapped_column(String(20), default=ReminderStatus.active.value, nullable=False)
     repeat: Mapped[str | None] = mapped_column(String(20), nullable=True)  # daily, weekly, monthly, None
     repeat_until_done: Mapped[bool] = mapped_column(default=False, nullable=False)
-    repeat_interval: Mapped[int] = mapped_column(Integer, default=15, nullable=False)  # minutes
+    repeat_interval: Mapped[int] = mapped_column(Integer, default=10, nullable=False)  # minutes
     priority: Mapped[str] = mapped_column(String(10), default="normal", nullable=False)  # high/medium/normal
     tags: Mapped[str | None] = mapped_column(String(200), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=func.now(), nullable=False)
