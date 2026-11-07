@@ -5,7 +5,7 @@ import logging
 from datetime import datetime, timedelta
 
 from aiogram import Router, F
-from aiogram.filters import Command
+from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message, ReplyKeyboardMarkup, KeyboardButton
 
@@ -27,6 +27,11 @@ MAIN_KB = ReplyKeyboardMarkup(
     ],
     resize_keyboard=True,
 )
+
+
+@router.message(CommandStart())
+async def cmd_start(message: Message) -> None:
+    await message.answer("👋 Привет! Я бот-напоминалка.\nИспользуй кнопки ниже.", reply_markup=MAIN_KB)
 
 
 @router.message(F.text == "➕ Напоминание")
