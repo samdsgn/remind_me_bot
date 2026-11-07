@@ -22,7 +22,6 @@ router = Router()
 MAIN_KB = ReplyKeyboardMarkup(
     keyboard=[
         [KeyboardButton(text="➕ Напоминание"), KeyboardButton(text="📋 Список")],
-        [KeyboardButton(text="📊 Статистика"), KeyboardButton(text="📤 Экспорт")],
         [KeyboardButton(text="🗑 Удалить"), KeyboardButton(text="⚙️ Часовой пояс")],
     ],
     resize_keyboard=True,
